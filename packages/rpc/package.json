@@ -1,0 +1,17 @@
+{
+  "name": "@repo/rpc",
+  "type": "module",
+  "private": "true",
+  "exports": {
+    "./client": "./client.ts",
+    "./types": "./types.ts",
+    "./data": "./data.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/server": "workspace:^",
+    "@tuyau/core": "^1.2.2"
+  }
+}

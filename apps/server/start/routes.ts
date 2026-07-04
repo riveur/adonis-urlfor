@@ -7,13 +7,9 @@
 |
 */
 
+import { controllers } from '#generated/controllers'
 import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
-import { controllers } from '#generated/controllers'
-
-router.get('/', () => {
-  return { hello: 'world' }
-})
 
 router
   .group(() => {
@@ -35,3 +31,11 @@ router
       .use(middleware.auth())
   })
   .prefix('/api/v1')
+
+router.get('/', [controllers.Hello, 'index']).as('hello')
+
+router
+  .group(() => {
+    router.get('/:id', [controllers.Posts, 'show'])
+  })
+  .prefix('/api/v1/posts')

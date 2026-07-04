@@ -18,4 +18,8 @@ export interface ApiDefinition {
       destroy: typeof routes['profile.access_tokens.destroy']
     }
   }
+  hello: typeof routes['hello']
+  posts: {
+    show: typeof routes['posts.show']
+  }
 }

@@ -1,0 +1,1 @@
+export type { Path, Route } from '@tuyau/core/types'
